@@ -1,5 +1,5 @@
 const form = document.getElementById("color-scheme-form");
-const colorPallete = document.getElementById("color-pallete");
+const colorPalette = document.getElementById("color-palette");
 
 let color = "#000";
 let scheme = "monochrome";
@@ -28,7 +28,7 @@ form.addEventListener("submit", (e) => {
 });
 
 function renderScheme() {
-    const colorPalleteHtml = colorSchemeHexs
+    const colorPaletteHtml = colorSchemeHexs
         .map((color) => {
             return `
             <div class="color-info" data-color-hex="${color}">
@@ -38,8 +38,13 @@ function renderScheme() {
         `;
         })
         .join("");
-    colorPallete.innerHTML = colorPalleteHtml;
-    colorPallete.addEventListener("click", (e) => {
+    colorPalette.innerHTML = colorPaletteHtml;
+    
+}
+
+renderScheme();
+
+colorPalette.addEventListener("click", (e) => {
         navigator.clipboard
             .writeText(e.target.parentElement.dataset.colorHex)
             .then(() => {
@@ -50,6 +55,3 @@ function renderScheme() {
                 console.error("Failed to copy: ", err);
             });
     });
-}
-
-renderScheme();
